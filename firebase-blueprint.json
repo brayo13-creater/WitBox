@@ -1,0 +1,382 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public creator and member profile information without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-zA-Z0-9_.]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 240 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "bio", "avatarUrl", "followersCount", "followingCount", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII record isolated from public user profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorised administrator registry document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Short comedy or entertainment video published on WitBox.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "mediaType": { "type": "string", "enum": ["video", "photo"] },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "category": { "type": "string", "enum": ["FUNNY", "COMEDY", "ENTERTAINMENT", "SCHOOL HUMOUR", "EVERYDAY LIFE"] },
+        "channel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "audioTitle": { "type": "string", "maxLength": 100 },
+        "audioArtist": { "type": "string", "maxLength": 100 },
+        "audioPreviewUrl": { "type": "string", "maxLength": 600 },
+        "audioCoverUrl": { "type": "string", "maxLength": 600 },
+        "audioReplaceOriginal": { "type": "boolean" },
+        "hashtags": { "type": "array" },
+        "status": { "type": "string", "enum": ["published", "hidden", "removed"] },
+        "isSponsored": { "type": "boolean" },
+        "isPromoted": { "type": "boolean" },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorAvatar", "videoUrl", "thumbnailUrl", "caption", "category", "channel", "audioTitle", "hashtags", "status", "isSponsored", "isPromoted", "likesCount", "commentsCount", "sharesCount", "viewsCount", "createdAt", "updatedAt"]
+    },
+    "Joke": {
+      "title": "Joke",
+      "description": "Text-based joke post organised by humour category.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "setup": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "punchline": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["General Humour", "School Humour", "Everyday Life", "Work & Tech", "One-Liners"] },
+        "tags": { "type": "array" },
+        "status": { "type": "string", "enum": ["published", "hidden", "removed"] },
+        "isPromoted": { "type": "boolean" },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorAvatar", "setup", "punchline", "category", "tags", "status", "isPromoted", "likesCount", "commentsCount", "sharesCount", "createdAt", "updatedAt"]
+    },
+    "Meme": {
+      "title": "Meme",
+      "description": "Image meme post displayed in the responsive meme grid.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Relatable", "School", "Gaming & Tech", "Reactions", "Trending"] },
+        "tags": { "type": "array" },
+        "status": { "type": "string", "enum": ["published", "hidden", "removed"] },
+        "isPromoted": { "type": "boolean" },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorAvatar", "imageUrl", "title", "category", "tags", "status", "isPromoted", "likesCount", "commentsCount", "sharesCount", "createdAt", "updatedAt"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "Deterministic per-user like record preventing duplicate likes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["video", "joke", "meme"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetType", "targetId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comment on a video, joke, or meme.",
+      "type": "object",
+      "properties": {
+        "targetType": { "type": "string", "enum": ["video", "joke", "meme"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["published", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetType", "targetId", "authorId", "authorUsername", "authorAvatar", "text", "status", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Follower relationship between two users.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "followingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId", "createdAt"]
+    },
+    "Share": {
+      "title": "Share",
+      "description": "Recorded share action on a content item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["video", "joke", "meme"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetType", "targetId", "channel", "createdAt"]
+    },
+    "VideoView": {
+      "title": "VideoView",
+      "description": "Deduplicated video view record per user.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "viewerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "viewerId", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User-submitted moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["video", "joke", "meme", "comment", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "dismissed", "action_taken"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "details", "status", "reviewedBy", "createdAt", "updatedAt"]
+    },
+    "AdSettings": {
+      "title": "AdSettings",
+      "description": "Global advertisement and Google AdMob configuration state.",
+      "type": "object",
+      "properties": {
+        "adMobConnected": { "type": "boolean" },
+        "adMobApproved": { "type": "boolean" },
+        "adMobAppId": { "type": "string", "maxLength": 120 },
+        "feedAdUnitId": { "type": "string", "maxLength": 120 },
+        "bannerAdUnitId": { "type": "string", "maxLength": 120 },
+        "feedInterval": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adMobConnected", "adMobApproved", "adMobAppId", "feedAdUnitId", "bannerAdUnitId", "feedInterval", "updatedBy", "updatedAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Configured advertisement placement unit.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "network": { "type": "string", "enum": ["Google AdMob", "Direct"] },
+        "unitId": { "type": "string", "maxLength": 120 },
+        "placement": { "type": "string", "enum": ["feed", "home", "jokes", "memes"] },
+        "status": { "type": "string", "enum": ["inactive", "active", "paused"] },
+        "impressions": { "type": "number" },
+        "clicks": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "network", "unitId", "placement", "status", "impressions", "clicks", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SponsoredCampaign": {
+      "title": "SponsoredCampaign",
+      "description": "Administrator-managed sponsored video campaign.",
+      "type": "object",
+      "properties": {
+        "advertiserName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "campaignTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "category": { "type": "string", "maxLength": 40 },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "endDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "active", "paused", "completed"] },
+        "agreedBudget": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "impressions": { "type": "number" },
+        "clicks": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["advertiserName", "campaignTitle", "videoUrl", "caption", "category", "startDate", "endDate", "status", "agreedBudget", "paidAmount", "impressions", "clicks", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PromotedPost": {
+      "title": "PromotedPost",
+      "description": "Creator or business request for paid promotion pending admin approval.",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUsername": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "targetType": { "type": "string", "enum": ["video", "joke", "meme"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "requestedBudget": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "active", "rejected", "completed"] },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterId", "requesterUsername", "targetType", "targetId", "targetTitle", "requestedBudget", "durationDays", "status", "adminNotes", "reviewedBy", "createdAt", "updatedAt"]
+    },
+    "RevenueTransaction": {
+      "title": "RevenueTransaction",
+      "description": "Verified financial ledger record for WitBox revenue reporting.",
+      "type": "object",
+      "properties": {
+        "sourceType": { "type": "string", "enum": ["advertisement", "sponsored_campaign", "promoted_post"] },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "payerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "paymentStatus": { "type": "string", "enum": ["paid", "pending", "overdue"] },
+        "transactionDate": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sourceType", "referenceId", "payerName", "amount", "currency", "paymentStatus", "transactionDate", "notes", "recordedBy", "createdAt"]
+    },
+    "PremiumMembership": {
+      "title": "PremiumMembership",
+      "description": "Future WitBox Premium membership schema (subscriptions inactive until launched).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tier": { "type": "string", "enum": ["free", "witbox_plus"] },
+        "status": { "type": "string", "enum": ["inactive", "planned"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tier", "status", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public user profiles (PII excluded)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII isolated per user."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Secure administrator role registry."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "Short comedy and entertainment videos."
+    },
+    "/jokes/{jokeId}": {
+      "schema": { "$ref": "#/entities/Joke" },
+      "description": "Categorised jokes."
+    },
+    "/memes/{memeId}": {
+      "schema": { "$ref": "#/entities/Meme" },
+      "description": "Image memes."
+    },
+    "/likes/{likeId}": {
+      "schema": { "$ref": "#/entities/Like" },
+      "description": "Deterministic like records ({targetType}_{targetId}_{userId})."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments across videos, jokes, and memes."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "Deterministic follow records ({followerId}_{followingId})."
+    },
+    "/shares/{shareId}": {
+      "schema": { "$ref": "#/entities/Share" },
+      "description": "Share tracking records."
+    },
+    "/videoViews/{viewId}": {
+      "schema": { "$ref": "#/entities/VideoView" },
+      "description": "Deduplicated video view records ({videoId}_{viewerId})."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Content and user moderation reports."
+    },
+    "/adSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdSettings" },
+      "description": "Global AdMob integration settings."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Configured advertisement slots."
+    },
+    "/sponsoredCampaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/SponsoredCampaign" },
+      "description": "Sponsored video campaigns managed by admins."
+    },
+    "/promotedPosts/{promotionId}": {
+      "schema": { "$ref": "#/entities/PromotedPost" },
+      "description": "Creator promotion requests pending admin approval."
+    },
+    "/revenueTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/RevenueTransaction" },
+      "description": "Verified revenue ledger strictly restricted to administrators."
+    },
+    "/premiumMemberships/{membershipId}": {
+      "schema": { "$ref": "#/entities/PremiumMembership" },
+      "description": "Prepared schema for future WitBox Premium memberships."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "WitBox",
+  "description": "Watch • Laugh • Share — Social entertainment platform for short comedy videos, jokes, and memes.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
